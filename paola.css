@@ -116,8 +116,8 @@
 .dx-marco-ventana {
   /* la máscara sale del hueco exacto del marco: la foto nunca se asoma ni deja huecos */
   position: absolute; inset: 0; overflow: hidden; background: #f0ecdb;
-  -webkit-mask: url("assets/web/recursos/marco-mascara.webp?v=6") center / 100% 100% no-repeat;
-          mask: url("assets/web/recursos/marco-mascara.webp?v=6") center / 100% 100% no-repeat;
+  -webkit-mask: url("assets/web/recursos/marco-mascara.webp?v=7") center / 100% 100% no-repeat;
+          mask: url("assets/web/recursos/marco-mascara.webp?v=7") center / 100% 100% no-repeat;
 }
 .dx-marco-slide {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
@@ -162,7 +162,7 @@
 .dx-btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   width: 208px; height: 54px; margin-top: 18px; padding: 5px 16px 0 44px; white-space: nowrap;   /* la barra del recurso está centrada al 55 %: el texto baja 5 px para quedar al centro */
-  background: url("assets/web/recursos/insignia-izq.webp?v=5") center / 100% 100% no-repeat;
+  background: url("assets/web/recursos/insignia-izq.webp?v=7") center / 100% 100% no-repeat;
   border: 0; color: #fff; text-decoration: none; cursor: pointer;
   font: 600 10.5px/1 var(--dx-sans); letter-spacing: .12em; text-transform: uppercase;
   text-shadow: 0 1px 2px rgba(84,20,26,.35);
@@ -522,3 +522,9 @@ body.dx-sin-scroll { overflow: hidden; }
 .dx-btn { width: 222px; padding-left: 56px; padding-right: 14px; }
 .dx-enviar .dx-btn { width: 244px; }
 
+
+.dx-rasca-valor { opacity: 0; }
+.is-empezado .dx-rasca-valor, .is-revelado .dx-rasca-valor { opacity: 1; }
+
+.dx-carta { top: 4%; left: 20.5%; width: 60%; height: 48%; }
+.dx-sobre { width: min(100%, 372px); }

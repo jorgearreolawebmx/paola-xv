@@ -5,7 +5,7 @@
 
   var C = window.PAOLA || {};
   var R = 'assets/web/recursos/';
-  var RV = '?v=1';   /* súbelo si cambias una imagen de recursos */
+  var RV = '?v=4';   /* súbelo si cambias una imagen de recursos */
   var G = 'assets/web/galeria/';
   var doc = document;
   var reducir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -518,7 +518,7 @@
   }
 
   /* ---------- sobre de entrada: se abre tocando el sello; «Saltar intro» centrado ---------- */
-  var SELLO_INTRO = { x: 0.5, y: 0.529, d: 0.29 };   /* centro y diámetro del sello, relativos al video del sobre */
+  var SELLO_INTRO = { x: 0.5, y: 0.513, d: 0.32 };   /* centro y diámetro del sello, relativos al video del sobre */
   function iniciarIntro() {
     var host = doc.getElementById('iv-intro');
     if (!host || doc.body.classList.contains('iv-no-intro')) return;
@@ -558,9 +558,15 @@
       sello.style.width = sello.style.height = d + 'px';
       sello.style.left = (cx - d / 2) + 'px';
       sello.style.top = (cy - d / 2) + 'px';
-      logo.style.bottom = (base.height - (cy - d / 2 - 118)) + 'px';
+      /* el nombre y su corona caben completos tambien en pantallas cortas */
+      var sup = cy - d / 2, r = logo.naturalWidth ? logo.naturalHeight / logo.naturalWidth : .62, an = Math.min(base.width * .86, 340);
+      var hueco = Math.max(46, Math.min(118, sup - 18 - an * r));
+      an = Math.min(an, (sup - 18 - hueco) / r);
+      logo.style.width = an + 'px';
+      logo.style.bottom = (base.height - (sup - hueco)) + 'px';
     }
     colocar();
+    logo.addEventListener('load', colocar);
     window.addEventListener('resize', colocar);
     if (video) video.addEventListener('loadedmetadata', colocar);
     /* Weddit acomoda el video después de cargar: se reajusta al cambiar su tamaño y durante los primeros segundos */
@@ -710,7 +716,7 @@
       function raspar(a, b) {
         var d = Math.hypot(b.x - a.x, b.y - a.y);
         if (d * a.esc < 1.1) return;
-        recorrido += d * a.esc;
+        recorrido += d * a.esc; canvas.parentNode.classList.add('is-empezado');
         marcar(a, b);
         ctx.save();
         ctx.globalCompositeOperation = 'destination-out';
